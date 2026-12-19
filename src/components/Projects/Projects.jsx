@@ -93,7 +93,8 @@ const PROJECTS = [
       { name: 'AppKit', icon: si('apple'), href: 'https://developer.apple.com/documentation/appkit' },
       { name: 'SwiftUI', icon: si('apple'), href: 'https://developer.apple.com/documentation/swiftui' }
     ],
-    link: { label: 'View on GitHub', href: 'https://github.com/EvanProgramming/OverflowBar' }
+    link: { label: 'View on GitHub', href: 'https://github.com/EvanProgramming/OverflowBar' },
+    demo: { label: 'Visit OverflowBar', href: 'https://overflowbar.top/' }
   },
   {
     index: '04',
@@ -263,6 +264,8 @@ function ProjectRow({ project }) {
     openProject()
   }
   const handleRowKeyDown = (e) => {
+    // Let nested links handle their own keyboard activation.
+    if (e.target !== e.currentTarget) return
     // The article is focusable (tabIndex=0); activate it like a link on
     // Enter / Space so keyboard users can open the repo without tabbing in.
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {

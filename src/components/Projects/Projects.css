@@ -279,6 +279,7 @@
   align-items: center;
   gap: clamp(1rem, 2vw, 1.75rem);
   margin-top: clamp(1rem, 1.8vw, 1.4rem);
+  padding-bottom: 0.25rem; /* Leave room for the last link's focus ring. */
 }
 .project-row__link {
   display: inline-flex;
@@ -317,7 +318,7 @@
 }
 
 /* ===== Desktop hover/focus: expand + invert (white bg, black text) ===== */
-@media (min-width: 769px) {
+@media (min-width: 769px) and (hover: hover) {
   .project-row:hover,
   .project-row:focus-within {
     background: var(--color-white);
@@ -343,6 +344,13 @@
   .project-row:focus-within .project-row__details {
     grid-template-rows: 1fr;
   }
+  /* Keep outbound links legible on the expanded row's white background. */
+  .project-row__link:hover,
+  .project-row__link:focus-visible {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   /* White SVG icons must invert to stay visible on the white background */
   .project-row:hover .project-row__tech-icon,
   .project-row:focus-within .project-row__tech-icon {
@@ -361,11 +369,21 @@
   .project-row__meta {
     width: 2.5rem;
   }
-  .project-row__details {
-    grid-template-rows: 1fr; /* always expanded on touch */
-  }
   .project-row .text-block {
     max-width: 100%;
+  }
+}
+
+/* Tablets may be wider than the mobile breakpoint but cannot hover. */
+@media (max-width: 768px), (hover: none) {
+  .project-row__details {
+    grid-template-rows: 1fr;
+  }
+  .project-row__links {
+    row-gap: 0;
+  }
+  .project-row__link {
+    min-height: 44px;
   }
 }
 
